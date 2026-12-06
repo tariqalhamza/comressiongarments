@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Lock, Loader2, ArrowRight } from 'lucide-react';
+import { Mail, Lock, Loader2, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { supabase, isDemo, supabaseUrl, hasRealCredentials, setForceDemo, syncClinicalProfilesFromServer, saveClinicalProfilesToServer, updateCurrentUserContext, generateUUID } from '../services/supabase';
 import { useAuthStore } from '../services/authStore';
 import logoImg from '../assets/images/overplast_brand_logo_teal_1779021512013.png';
@@ -8,6 +8,7 @@ const Login: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const setUser = useAuthStore(state => state.setUser);
@@ -243,13 +244,21 @@ const Login: React.FC = () => {
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300" />
                 <input 
-                  type="password" 
+                  type={showPassword ? "text" : "password"}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200/60 rounded-2xl text-sm font-bold focus:ring-2 focus:ring-blue-100 focus:bg-white outline-none transition-all"
+                  className="w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-200/60 rounded-2xl text-sm font-bold focus:ring-2 focus:ring-blue-100 focus:bg-white outline-none transition-all"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 
